@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Login & Daftar Privat — Pijat Relaks SaaS</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/themes.css"><link rel="stylesheet" href="/css/core.css">
+</head>
+<body data-theme="wa_green">
+  <div class="container" style="max-width:440px;padding:48px 18px;">
+    <a href="/" style="display:inline-block;margin-bottom:14px;color:var(--deep);font-weight:700;text-decoration:none;">← Kembali ke Beranda</a>
+    <div class="card">
+      <h2 style="color:var(--deep);margin-bottom:6px;">Masuk Dashboard Privat</h2>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">Gunakan email/WA & password akun Anda.</p>
+      <div class="field"><label>Email / No. WhatsApp</label><input id="loginId" class="input" placeholder="contoh: owner@pijatrelaks.id"></div>
+      <div class="field"><label>Password</label><input id="loginPass" type="password" class="input" placeholder="••••••"></div>
+      <button class="btn btn-primary" style="width:100%;" onclick="doLogin()">Masuk Sekarang</button>
+      <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;">
+      <p style="font-size:12px;color:var(--muted);margin-bottom:8px;"><b>Akun Demo (Password: <code>demo123</code>):</b></p>
+      <div style="font-size:12px;color:var(--muted);display:grid;gap:4px;">
+        <div>Admin App: <code>admin@pijatrelaks.id</code></div>
+        <div>Owner 1: <code>owner@pijatrelaks.id</code></div>
+        <div>Owner 2: <code>owner2@pijatrelaks.id</code></div>
+        <div>Terapis: <code>budi@pijatrelaks.id</code></div>
+        <div>Pelanggan: <code>rina@gmail.com</code></div>
+      </div>
+    </div>
+  </div>
+  <script src="/js/api.js"></script>
+  <script>
+    function doLogin() {
+      const id = document.getElementById('loginId').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPass').value;
+      const db = getDB();
+      const u = db.users.find(x => (x.email.toLowerCase() === id || x.wa === id) && x.pass === pass);
+      if (!u) { toast('Email/WA atau password salah'); return; }
+      setSession({ userId: u.id, role: u.role, bizId: u.bizId, name: u.name });
+      const map = { superadmin: '/app/admin.html', owner: '/app/owner.html', terapis: '/app/terapis.html', pelanggan: '/app/pelanggan.html' };
+      window.location.href = map[u.role] || '/';
+    }
+  </script>
+</body></html>

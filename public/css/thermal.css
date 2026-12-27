@@ -1,0 +1,14 @@
+* { box-sizing: border-box; }
+body { font-family: 'Courier New', monospace; background: #e5e7eb; margin: 0; padding: 18px; display: flex; flex-direction: column; align-items: center; }
+.receipt { width: 300px; background: #fff; padding: 16px; border: 1px dashed #999; font-size: 12px; color: #000; }
+.receipt.mm58 { width: 220px; font-size: 11px; }
+.center { text-align: center; }
+.line { border-top: 1px dashed #000; margin: 8px 0; }
+.row { display: flex; justify-content: space-between; margin: 3px 0; }
+.controls { margin-bottom: 14px; display: flex; gap: 8px; }
+@media print {
+  body { background: #fff; padding: 0; }
+  .controls { display: none !important; }
+  .receipt { border: none; width: 100%; max-width: 80mm; padding: 4px; }
+  .receipt.mm58 { max-width: 58mm; }
+}

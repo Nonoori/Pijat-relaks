@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Cetak Struk Termal</title>
+  <link rel="stylesheet" href="/css/thermal.css">
+</head>
+<body>
+  <div class="controls">
+    <button onclick="document.getElementById('rcp').className='receipt mm58'">58mm</button>
+    <button onclick="document.getElementById('rcp').className='receipt'">80mm</button>
+    <button onclick="window.print()">Print</button>
+  </div>
+  <div class="receipt" id="rcp"></div>
+  <script src="/js/api.js"></script>
+  <script>
+    const id = new URLSearchParams(location.search).get('id');
+    const db = getDB();
+    const b = db.bookings.find(x => x.id === id) || db.bookings[0];
+    const biz = db.businesses.find(x => x.id === b.bizId) || db.businesses[0];
+    document.getElementById('rcp').innerHTML = `
+      <div class="center">
+        <strong>${biz.name}</strong><br>
+        <small>${biz.address}</small><br>
+        <small>WA: ${biz.waHelp}</small>
+      </div>
+      <div class="line"></div>
+      <div class="row"><span>Order</span><b>${b.id}</b></div>
+      <div class="row"><span>Tanggal</span><span>${b.date} ${b.time}</span></div>
+      <div class="row"><span>Pelanggan</span><span>${b.customer}</span></div>
+      <div class="row"><span>Terapis</span><span>${b.therapist}</span></div>
+      <div class="line"></div>
+      <div class="row"><span>${b.service} (${b.duration}m)</span><b>${rp(b.total)}</b></div>
+      <div class="row"><span>DP 50%</span><span>${rp(b.dp)}</span></div>
+      <div class="row"><span>Sisa Bayar</span><b>${rp(b.total - b.dp)}</b></div>
+      <div class="line"></div>
+      <div class="center"><small>${biz.rules}<br>Terima kasih atas kepercayaan Anda.</small></div>`;
+  </script>
+</body></html>

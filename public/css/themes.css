@@ -1,0 +1,12 @@
+:root, body[data-theme="wa_green"] {
+  --primary: #25D366; --primary-dark: #128C7E; --deep: #075E54; --bg: #F3F8F5; --card: #FFFFFF; --text: #14261F; --muted: #5A6B64; --border: #DCE6E1;
+}
+body[data-theme="ocean_blue"] {
+  --primary: #0EA5E9; --primary-dark: #0284C7; --deep: #0C4A6E; --bg: #F0F7FB; --card: #FFFFFF; --text: #0F2330; --muted: #4B6575; --border: #D4E4EE;
+}
+body[data-theme="emerald_gold"] {
+  --primary: #D4AF37; --primary-dark: #0F766E; --deep: #064E3B; --bg: #F5F7F4; --card: #FFFFFF; --text: #16241E; --muted: #596960; --border: #DCE3D8;
+}
+body[data-theme="plum_spa"] {
+  --primary: #C084FC; --primary-dark: #7E22CE; --deep: #3B0764; --bg: #F9F5FC; --card: #FFFFFF; --text: #221133; --muted: #66547A; --border: #E5D9EF;
+}

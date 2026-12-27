@@ -1,0 +1,8 @@
+name = "pijat-relaks-saas-v2"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pijat-relaks-db"
+database_id = "f48a9084-3dcb-43b9-9d10-8645caa542a5" 
